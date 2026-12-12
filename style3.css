@@ -1,0 +1,347 @@
+/* Basic Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #000;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* Hero Section */
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px 55px;
+    background: #080808;
+}
+
+.tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #aaa;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+
+/* Capture Button */
+
+.capture-btn {
+    background: #292929;
+    color: white;
+    border: none;
+    padding: 9px 18px 9px 9px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.capture-btn span {
+    background: white;
+    color: black;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.capture-btn:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+
+
+/* Gallery Section */
+
+.gallery-section {
+    width: 100%;
+    padding: 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 230px;
+    gap: 3px;
+    width: 100%;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #151515;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.75);
+}
+
+
+/* Lightbox */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 85%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 5px;
+    animation: zoom 0.3s ease;
+}
+
+@keyframes zoom {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* Lightbox Buttons */
+
+.close-btn,
+.prev-btn,
+.next-btn {
+    position: absolute;
+    background: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn {
+    top: 25px;
+    right: 35px;
+    font-size: 42px;
+}
+
+.prev-btn {
+    left: 25px;
+    font-size: 35px;
+}
+
+.next-btn {
+    right: 25px;
+    font-size: 35px;
+}
+
+.close-btn:hover,
+.prev-btn:hover,
+.next-btn:hover {
+    color: #aaa;
+    transform: scale(1.15);
+}
+
+.image-counter {
+    position: absolute;
+    bottom: 20px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+
+/* Footer */
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 30px 10px;
+    color: #666;
+    font-size: 12px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 350px;
+        padding: 55px 15px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 180px;
+    }
+
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox img {
+        max-width: 90%;
+        max-height: 70vh;
+    }
+
+    .prev-btn {
+        left: 8px;
+    }
+
+    .next-btn {
+        right: 8px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 330px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .tagline {
+        font-size: 14px;
+    }
+
+    .description {
+        font-size: 11px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 170px;
+    }
+
+    .close-btn {
+        top: 15px;
+        right: 18px;
+    }
+}
+
+/* Image Filter Section */
+
+.filter-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 25px 15px;
+    background: #080808;
+}
+
+.filter-btn {
+    background: #191919;
+    color: #aaa;
+    border: 1px solid #333;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: #333;
+    color: white;
+}
+
+.filter-btn.active {
+    background: white;
+    color: black;
+    border-color: white;
+    font-weight: 700;
+}
+
+/* Filter Animation */
+
+.gallery-item {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-item.hide {
+    display: none;
+}
+
+@media (max-width: 480px) {
+
+    .filter-section {
+        gap: 8px;
+        padding: 20px 10px;
+    }
+
+    .filter-btn {
+        padding: 9px 15px;
+        font-size: 11px;
+    }
+
+}
